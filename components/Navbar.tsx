@@ -8,34 +8,44 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="text-xl font-semibold text-teal-600">
-          LaunchPad Media
+        <Link href="/" className="text-2xl font-bold text-teal-700 tracking-tight">
+          LaunchPad<span className="text-gray-800">Media</span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-6 text-sm md:flex" aria-label="Primary">
-          <Link href="/" className="hover:text-teal-600">Home</Link>
-          <Link href="/services" className="hover:text-teal-600">Services</Link>
-          <Link href="/about" className="hover:text-teal-600">About</Link>
-          <Link href="/contact" className="hover:text-teal-600">Contact</Link>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Primary">
+          <Link href="/" className="text-gray-700 hover:text-teal-600 transition">
+            Home
+          </Link>
+          <Link href="/services" className="text-gray-700 hover:text-teal-600 transition">
+            Services
+          </Link>
+          <Link href="/about" className="text-gray-700 hover:text-teal-600 transition">
+            About
+          </Link>
+          <Link href="/contact" className="text-gray-700 hover:text-teal-600 transition">
+            Contact
+          </Link>
         </nav>
 
-        {/* Get a Quote (desktop only) */}
-        <Link
-          href="/contact"
-          className="hidden items-center rounded-xl border border-teal-600 px-3 py-1.5 text-sm font-medium text-teal-700 hover:bg-teal-50 md:inline-flex"
-        >
-          Get a Quote
-        </Link>
+        {/* CTA (desktop only) */}
+        <div className="hidden md:flex">
+          <Link
+            href="/contact"
+            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 transition"
+          >
+            Get a Quote
+          </Link>
+        </div>
 
         {/* Mobile Menu Button */}
         <button
           type="button"
-          onClick={() => setIsOpen((v) => !v)}
-          className="rounded-md p-2 text-gray-700 hover:bg-gray-100 md:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
@@ -58,26 +68,42 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="animate-slideDown border-t bg-white shadow-md md:hidden"
+          className="md:hidden bg-white border-t shadow-md"
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex flex-col items-center space-y-4 py-4">
-            <Link href="/" className="hover:text-teal-600" onClick={() => setIsOpen(false)}>
+          <div className="flex flex-col space-y-4 px-4 py-6">
+            <Link
+              href="/"
+              className="text-gray-700 hover:text-teal-600"
+              onClick={() => setIsOpen(false)}
+            >
               Home
             </Link>
-            <Link href="/services" className="hover:text-teal-600" onClick={() => setIsOpen(false)}>
+            <Link
+              href="/services"
+              className="text-gray-700 hover:text-teal-600"
+              onClick={() => setIsOpen(false)}
+            >
               Services
             </Link>
-            <Link href="/about" className="hover:text-teal-600" onClick={() => setIsOpen(false)}>
+            <Link
+              href="/about"
+              className="text-gray-700 hover:text-teal-600"
+              onClick={() => setIsOpen(false)}
+            >
               About
             </Link>
-            <Link href="/contact" className="hover:text-teal-600" onClick={() => setIsOpen(false)}>
+            <Link
+              href="/contact"
+              className="text-gray-700 hover:text-teal-600"
+              onClick={() => setIsOpen(false)}
+            >
               Contact
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-xl border border-teal-600 px-3 py-1.5 text-sm font-medium text-teal-700 hover:bg-teal-50"
+              className="mt-2 rounded-lg bg-teal-600 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-teal-700 transition"
               onClick={() => setIsOpen(false)}
             >
               Get a Quote
