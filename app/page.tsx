@@ -1,3 +1,6 @@
+// app/page.tsx (App Router) or pages/index.tsx (Pages Router)
+import Link from "next/link";
+
 export default function Home() {
   return (
     <div>
@@ -14,18 +17,18 @@ export default function Home() {
             Just a clean, professional launch for your brand.
           </p>
           <div className="mt-8 flex gap-4 justify-center">
-            <a
+            <Link
               href="/contact"
               className="rounded-2xl bg-teal-600 text-white px-6 py-3 font-medium hover:bg-teal-700"
             >
               Get a One-Time Quote
-            </a>
-            <a
+            </Link>
+            <Link
               href="/services"
               className="rounded-2xl border px-6 py-3 font-medium hover:bg-gray-50"
             >
               See Packages
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -101,12 +104,12 @@ export default function Home() {
           <h3 className="text-2xl font-bold">
             Ready to launch your brand with content that gets noticed?
           </h3>
-          <a
+          <Link
             href="/contact"
             className="mt-6 inline-block rounded-xl bg-white text-teal-700 px-6 py-3 font-medium hover:bg-gray-100"
           >
             Contact Me
-          </a>
+          </Link>
         </div>
       </section>
     </div>

@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #ffffff;
@@ -24,9 +26,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
 /* Smooth scrolling + nicer focus */
-html { scroll-behavior: smooth; }
-:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+html {
+  scroll-behavior: smooth;
+}
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
 
 /* Optional brand color token you can use as bg-brand / text-brand if you want */
 @theme inline {
